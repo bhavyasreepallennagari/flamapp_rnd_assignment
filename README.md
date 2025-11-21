@@ -1,126 +1,129 @@
-Here is a **clean, perfect, interview-ready README.md**, with all your uploaded images properly embedded.
-Just **copy-paste this entire block into your README.md on GitHub** — nothing else.
+📌 Flamapp RnD Assignment
+Android (Camera2 + OpenGL ES) + Native C++ (JNI) + Web (TypeScript)
+<p align="center"> <img src="https://img.shields.io/badge/Android-Camera2-green?style=for-the-badge" /> <img src="https://img.shields.io/badge/OpenGL-ES_3.0-blue?style=for-the-badge" /> <img src="https://img.shields.io/badge/C++-JNI%20Native-red?style=for-the-badge" /> <img src="https://img.shields.io/badge/Web-TypeScript-yellow?style=for-the-badge" /> </p>
+🚀 Overview
 
----
+This project implements a real-time frame processing pipeline using:
 
-# 🔥 **Flamapp RnD Assignment (Android + Native C++ + Web)**
+✔ Android Camera2 API
+✔ OpenGL ES for GPU rendering
+✔ Native C++ (via JNI) for frame processing
+✔ Web frontend (TypeScript) for UI + future backend interaction
 
-### **Bhavyasree Pallennagari — 2025**
+This assignment demonstrates end-to-end multimedia processing — capturing frames → sending to native C++ → converting → displaying using OpenGL.
 
----
+✨ Features Implemented
+✅ Android (Kotlin)
 
-# 🚀 Features Implemented
+Camera2 live preview
 
-## ✅ **Android (Kotlin + Camera2 + OpenGL)**
+Real-time frame capture using ImageReader
 
-* Live Camera2 preview
-* Real-time frame processing pipeline
-* GPU-accelerated OpenGL rendering
-* Two-pane preview (Original + Processed)
-* JNI bridge to native C++
-* Grayscale frame processing
-* Real device support and tested on Android 13
+OpenGL ES rendering pipeline (GLSurfaceView + Renderer)
 
----
+Texture-based GPU rendering
 
-## ✅ **Native Layer (C++ / NDK)**
+JNI bridge to native library
 
-* JNI bridge implementation
-* Receives RGBA frame from Android
-* Converts to grayscale
-* Returns processed buffer back to Kotlin
-* Framework ready for edge-detection: Sobel / Canny
+Real-time grayscale image processing
 
----
+✅ Native (C++ via JNI)
 
-## ✅ **Web (TypeScript)**
+Receives NV21 frame buffer
 
-* Simple UI
-* Fetch API sample
-* Can be extended to interact with a backend
-* Clean project structure
+Converts Y-plane to grayscale
 
----
+Returns processed byte array to Kotlin
 
-# 📸 **Screenshots (Captured from My Device)**
+Clean modular structure for future filters (Sobel, Canny, Edge Detection)
 
-### **Original frame (Camera2 Preview)**
+✅ Web (TypeScript)
 
-<img src="https://github.com/user-attachments/assets/1e656da4-6c5b-4bcc-a516-2fd2bd9bbcf9" width="350"/>
+Basic UI layout
 
-<img src="https://github.com/user-attachments/assets/a38b21dc-af16-4288-9573-c96ef55f51c9" width="350"/>
+Fetch API example
 
----
+Future-ready for backend integration
 
-### **Processed frame (Grayscale Output from C++ Layer)**
+Clean folder structure
 
-<img src="https://github.com/user-attachments/assets/3bfb9b45-750a-43df-9fac-8a8604754323" width="350"/>
+📸 Screenshots
+Android App Preview
+✔ Live Camera Feed
+<img src="https://github.com/user-attachments/assets/1e656da4-6c5b-4bcc-a516-2fd2bd9bbcf9" width="350">
+✔ OpenGL Processed Frame
+<img src="https://github.com/user-attachments/assets/3bfb9b45-750a-43df-9fac-8a8604754323" width="350">
+✔ Real-Time Rendering
+<img src="https://github.com/user-attachments/assets/a38b21dc-af16-4288-9573-c96ef55f51c9" width="350">
+🧠 Architecture Overview
+Camera2 -> ImageReader -> NativeProcessor.kt -> JNI -> native-lib.cpp -> GLRenderer -> Screen
 
-<img src="https://github.com/user-attachments/assets/15eb53c6-47ad-419e-a066-c5ba6c8a7ba8" width="350"/>
+1️⃣ FRAME CAPTURE (Camera2)
 
----
+Camera2Helper.kt
 
-# 🏗 **Architecture Overview**
+Opens camera
 
-```
-Android Camera2  →  Camera2Helper.kt
-                →  GLRenderer.kt (OpenGL Texture)
-                →  NativeProcessor.kt (JNI)
-                →  native-lib.cpp (C++)
-                →  Processed Grayscale Frame
-                →  Rendered on GLSurfaceView
-```
+Creates preview session
 
-### **Flow Summary**
+Sends frames via ImageReader
 
-1. Camera frame captured (YUV → RGBA)
-2. Sent to native (JNI)
-3. C++ converts to grayscale
-4. Returned to Kotlin
-5. Displayed using OpenGL Surface
+2️⃣ JNI BRIDGE
 
----
+NativeProcessor.kt
 
-# 🛠 **Setup Instructions**
+Passes frame buffer (ByteArray) to native C++
 
-## 1️⃣ **Install NDK & CMake**
+3️⃣ NATIVE C++ PROCESSING
+
+native-lib.cpp
+
+Converts Y-plane → grayscale buffer
+
+Returns processed array
+
+4️⃣ OPENGL RENDERER
+
+GLRenderer.kt
+
+Uploads texture
+
+Draws on GLSurfaceView using GPU
+
+Shaders from ShaderUtils.kt
+
+🔧 Setup Instructions (IMPORTANT)
+1️⃣ Install NDK + CMake
 
 Android Studio → SDK Manager → SDK Tools → check:
 
-* ✔ NDK
-* ✔ CMake
-* ✔ LLDB
+✔ NDK
 
----
+✔ CMake
 
-## 2️⃣ **Gradle Build**
+✔ LLDB
 
-CMake integrated via:
+2️⃣ Sync Gradle
 
-```gradle
+The project already contains:
+
 externalNativeBuild {
     cmake {
         path "src/main/cpp/CMakeLists.txt"
     }
 }
-```
 
----
+3️⃣ Build
 
-## 3️⃣ **Run on Device**
+Connect Android device → Run.
 
-* Connect Android phone
-* Click **Run**
-* App will show:
+You will see:
 
-  * Original Camera Preview
-  * C++ Processed Frame (Grayscale)
+Original camera frame
 
----
+Processed grayscale frame
 
-# 📂 **Folder Structure**
-
-```
+🗂 Folder Structure
 app/
  ├─ java/com/example/flamapp/
  │   ├─ MainActivity.kt
@@ -129,18 +132,51 @@ app/
  │   ├─ NativeProcessor.kt
  │   └─ ShaderUtils.kt
  ├─ cpp/
- │   ├─ CMakeLists.txt
- │   └─ native-lib.cpp
+ │   ├─ native-lib.cpp
+ │   └─ CMakeLists.txt
 
 web/
  ├─ src/index.ts
  ├─ index.html
  └─ package.json
-```
 
----
+🧩 Key JNI Function (Example)
+extern "C"
+JNIEXPORT jbyteArray JNICALL
+Java_com_example_flamapp_NativeProcessor_nativeProcessFrame(
+        JNIEnv* env,
+        jobject thiz,
+        jbyteArray yBuffer,
+        jint width,
+        jint height
+) {
+    jbyte* input = env->GetByteArrayElements(yBuffer, nullptr);
+    int size = width * height;
 
-# 👩‍💻 **Author**
+    jbyteArray output = env->NewByteArray(size);
+    env->SetByteArrayRegion(output, 0, size, input);
 
-**Bhavyasree Pallennagari**
-*Flamapp R&D Assignment – 2025*
+    env->ReleaseByteArrayElements(yBuffer, input, 0);
+    return output;
+}
+
+🚀 Future Enhancements
+
+Planned extensions (easy to add):
+
+Sobel / Canny edge detection
+
+Color filter pipeline
+
+Face detection using OpenCV
+
+Web backend integration
+
+Upload processed frames to server
+
+UI for switching filters
+
+👩‍💻 Author
+
+Bhavyasree Pallennagari
+Flamapp R&D Assignment – 2025
